@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>המילים שלי באנגלית</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ab2b3d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="המילים שלי">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>#install{position:fixed;inset:auto 12px 12px;max-width:520px;margin:auto;background:#ffcf5c;color:#4b151b;border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 0 #0002}#install[hidden]{display:none}#install p{flex:1}#install button{background:#ab2b3d;color:#fff;flex:none}#install .x{background:none;color:inherit}</style>
+<style id="css">
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1114);--ink:light-dark(#2c1419,#fbecec);--soft:light-dark(#6f4f55,#cfb0b4);--red:light-dark(#ab2b3d,#8a2232);--deep:light-dark(#8a1f30,#6b1826);--pink:light-dark(#fae6e5,#371d23);--card:light-dark(#fff,#2b181d);--line:light-dark(#e9c9c9,#573038);--link:light-dark(#9c2536,#ff9ea6);--sun:#ffcf5c;--ok:light-dark(#1c7053,#7fd6b3);--okbg:light-dark(#dcf3ea,#173b2f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,Arial,sans-serif;overflow-x:clip}
+#app{min-height:100%;display:flex;flex-direction:column}
+h1,h2,p{margin:0}h1{font-size:clamp(32px,8vw,48px);line-height:1.05;font-weight:700}h2{font-size:21px;line-height:1.25}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:14px;padding:8px 16px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.w{width:100%;max-width:760px;margin-inline:auto;padding-inline:18px}
+.red{background:var(--red);color:#fff}
+.hero .w{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:36px 44px}
+.hero p{margin-top:10px;font-size:18px}
+.fan{position:relative;flex:none;width:130px;height:140px}
+.fan b{position:absolute;inset:14px 24px;border-radius:12px;display:grid;place-items:center;font-size:32px;font-weight:700;box-shadow:0 3px 0 #0003}
+.fan b:nth-child(1){background:var(--deep);transform:rotate(-20deg) translateX(-20px)}
+.fan b:nth-child(2){background:var(--sun);color:#5a1a1f;transform:rotate(17deg) translateX(20px)}
+.fan b:nth-child(3){background:#fff;color:#ab2b3d}
+.main{padding-block:26px 48px;display:grid;gap:14px}
+.row{display:grid;gap:8px;width:100%;text-align:start;background:var(--pink);border-radius:20px;padding:18px 20px}
+.row:hover{background:var(--line)}
+.row span{color:var(--soft);font-size:15px}.row strong{font-size:20px;line-height:1.25;overflow-wrap:anywhere}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--link);border-radius:9px}
+.empty{background:var(--pink);border-radius:20px;padding:30px 22px;text-align:center}
+.top .w{display:flex;align-items:center;gap:12px;padding-block:14px}
+.top h2{flex:1;overflow-wrap:anywhere}
+.back{background:#fff2;color:#fff;flex:none}.back:hover{background:#fff4}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:var(--pink);font-weight:500}
+.chips button[aria-pressed=true]{background:var(--red);color:#fff}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.modes .row{align-content:space-between;min-height:142px;padding:16px}
+.ab{display:flex;gap:5px;direction:ltr}.ab b{background:var(--card);color:var(--link);border-radius:8px;padding:2px 9px;font-size:18px}
+.ab b.y{background:var(--sun);color:#5a1a1f}
+.list{display:grid;border-top:1px solid var(--line)}
+.list div{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:8px 2px;overflow-wrap:anywhere}
+.list bdi{font-weight:700}
+.go{background:var(--sun);color:#4b151b;font-weight:700;padding:12px 24px}
+.ghost{background:#fff2;color:#fff;font-weight:500;padding:12px 20px}
+.plain{color:var(--link);font-weight:500;background:var(--pink)}
+.play{flex:1;display:flex;flex-direction:column}
+.play .stage{flex:1;display:flex;flex-direction:column;gap:18px;padding-block:8px 28px;max-width:600px}
+.play .bar{background:#0003}.play .bar i{background:var(--sun);transition:width .25s}
+.count{font-size:15px;flex:none}
+.q{background:var(--card);color:var(--ink);border-radius:26px;min-height:170px;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;box-shadow:0 6px 0 var(--deep)}
+.q small{color:var(--soft);font-size:15px}
+.big{font-size:clamp(30px,9vw,46px);font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+.flip{perspective:1200px;width:100%;padding:0;min-height:290px;display:grid;border-radius:26px}
+.flip .in{display:grid;transform-style:preserve-3d;transition:transform .4s}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .q{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip .q+.q{transform:rotateY(180deg);background:var(--sun);color:#4b151b}.flip .q+.q small{color:#6d3a24}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opts{display:grid;gap:10px}
+#opts button{background:var(--card);color:var(--ink);font-size:19px;font-weight:500;min-height:58px;border-radius:18px;overflow-wrap:anywhere}
+#opts .yes{background:var(--okbg);color:var(--ok);font-weight:700}#opts .no{background:var(--deep);color:#fff;text-decoration:line-through}
+.say{color:var(--link);background:var(--pink);font-size:15px;font-weight:500}
+.fb{min-height:54px;text-align:center;font-weight:500;font-size:18px}
+.fb bdi{display:block;font-size:26px;font-weight:700;letter-spacing:.04em;color:var(--sun)}
+form{display:grid;gap:12px}
+.type{width:100%;direction:ltr;text-align:center;font-size:24px;font-weight:700;padding:12px;border:0;border-radius:18px;background:var(--card);color:var(--ink)}
+.score{font-size:clamp(60px,18vw,92px);font-weight:700;line-height:1}
+.end{text-align:center}.end .list{border-color:#fff4;text-align:start}.end .list div{border-color:#fff4}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.unit{background:var(--pink);border-radius:20px;padding:18px;display:grid;gap:12px}
+.unit label{display:grid;gap:5px;font-weight:500}
+.unit input,.unit textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 12px;font-size:16px}
+.unit textarea{min-height:230px;resize:vertical;unicode-bidi:plaintext;line-height:1.7}
+.unit .list{max-height:260px;overflow:auto}
+.bad{color:var(--link);font-weight:500;overflow-wrap:anywhere}
+.note{color:var(--soft);font-size:15px}
+.save{position:sticky;bottom:0;background:var(--bg);padding-block:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.save .go{background:var(--red);color:#fff}
+button:disabled{opacity:.55;cursor:default}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script id="data" type="application/json">{"sets":[{"id":"unit1","name":"Unit 1 - Words I know","words":[["across","מעבר ל, בצד השני של"],["amazing","מדהים"],["bath","אמבטיה"],["bowl","קערה"],["come home","לבוא הביתה"],["comfortable","נוח"],["dining room","חדר אוכל"],["dishes","כלים (של אוכל)"],["downstairs","קומה למטה"],["drawer","מגירה"],["floor","קומה"],["fork","מזלג"],["front","חזית, החלק הקדמי"],["glass","זכוכית"],["glasses","משקפיים"],["hang","לתלות"],["hill","גבעה"],["hole","חור"],["inside","בפנים, בתוך"],["jeans","ג'ינס"],["knife","סכין"],["little","קטן"],["mug","ספל"],["narrow","צר"],["normal","רגיל"],["on the left","בצד שמאל"],["on the right","בצד ימין"],["on your left","בצד שמאל שלך"],["on your right","בצד ימין שלך"],["only","רק"],["over","מעל"],["pair","זוג"],["plate","צלחת"],["pocket","כיס"],["pretty","יפה"],["put away","להחזיר למקום"],["raincoat","מעיל גשם"],["really","באמת"],["refrigerator/fridge","מקרר"],["road","כביש, דרך"],["roof","גג"],["shower","מקלחת"],["side","צד"],["soap","סבון"],["spoon","כף"],["stairs","מדרגות"],["stove","כיריים"],["suit","חליפה"],["swimming pool","בריכת שחייה"],["the ground floor","קומת הקרקע"],["throw","לזרוק"],["tidy","מסודר"],["toilet","שירותים"],["toothbrush","מברשת שיניים"],["top","למעלה"],["towel","מגבת"],["upstairs","קומה למעלה"],["village","כפר"],["watch","שעון יד, לצפות"],["whenever","בכל פעם ש, מתי ש"],["whole","שלם"],["wide","רחב"]]}]}</script>
+<script id="code">
+{
+const $ = s => document.querySelector(s), app = $('#app');
+const DATA = JSON.parse($('#data').textContent);
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } };
+const store = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)) } catch {} };
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
+const words = n => n === 1 ? 'מילה אחת' : n + ' מילים';
+
+// prog[setId][mode][english] = 1 (right first time) or 0 (needs work)
+const prog = load('words-progress', {}), picks = load('words-pick', {});
+const MODES = {
+  cards: { name: 'כרטיסיות', sub: 'לוחצים והכרטיס מתהפך', icon: '<b>A</b><b class="y">א</b>' },
+  en: { name: 'מה הפירוש?', sub: 'מאנגלית לעברית', icon: '<b>A</b><b>?</b>' },
+  he: { name: 'איך אומרים?', sub: 'מעברית לאנגלית', icon: '<b class="y">א</b><b>?</b>' },
+  write: { name: 'כתיבה', sub: 'כותבים את המילה באנגלית', icon: '<b>a</b><b>b</b><b class="y">_</b>' }
+};
+let set = null, game = null, editor = null, artifact = null, canEdit = false, timer = 0;
+
+/* ---------- speech: offered only where the device has an English voice ---------- */
+let voice = null;
+const synth = window.speechSynthesis;
+const findVoice = () => { const v = synth?.getVoices() || []; voice = v.find(x => /^en[-_]US/i.test(x.lang)) || v.find(x => /^en/i.test(x.lang)) || null };
+findVoice(); synth?.addEventListener?.('voiceschanged', findVoice);
+const say = t => { if (!voice) return; synth.cancel(); const u = new SpeechSynthesisUtterance(t); u.voice = voice; u.lang = voice.lang; u.rate = .85; synth.speak(u) };
+const sayBtn = en => voice ? `<button type="button" class="say" data-a="say" data-v="${esc(en)}">להשמיע</button>` : '';
+
+/* ---------- home and list screens ---------- */
+const mark = (s, m, w) => prog[s.id]?.[m]?.[w[0]];
+const known = s => s.words.filter(w => ['en', 'he', 'write'].some(m => mark(s, m, w) === 1)).length;
+const missed = s => s.words.filter(w => Object.keys(MODES).some(m => mark(s, m, w) === 0));
+const bar = (n, t) => `<div class="bar"><i style="width:${t ? n / t * 100 : 0}%"></i></div>`;
+const show = html => { clearTimeout(timer); app.innerHTML = html; scrollTo(0, 0) };
+
+function home() {
+  set = game = editor = null;
+  show(`<header class="red hero"><div class="w"><div><h1>המילים שלי באנגלית</h1><p>בוחרים רשימה ומתחילים ללמוד</p></div>
+    <div class="fan" aria-hidden="true"><b>ab</b><b>אב</b><b>Aa</b></div></div></header>
+    <main class="w main">${DATA.sets.map(s => { const k = known(s); return `<button class="row" data-a="set" data-v="${esc(s.id)}"><strong>${esc(s.name)}</strong><span>${k ? `כבר הצלחת ${k} מתוך ${words(s.words.length)}` : words(s.words.length)}</span>${bar(k, s.words.length)}</button>` }).join('')
+    || `<div class="empty"><h2>עוד אין כאן מילים</h2><p>${canEdit ? 'לוחצים על הכפתור למטה ומדביקים את הרשימה הראשונה.' : 'ברגע שיתווספו מילים הן יופיעו כאן.'}</p></div>`}
+    ${canEdit ? '<button class="plain" data-a="edit">ניהול המילים</button><p class="note">רק מי שיכול לערוך את הדף רואה את הכפתור הזה.</p>' : ''}</main>`);
+}
+
+const SIZE = 10;
+function pool() {
+  const p = picks[set.id];
+  if (p === 'bad') return missed(set);
+  return p === 'all' ? set.words : set.words.slice(p * SIZE, p * SIZE + SIZE);
+}
+function openSet() {
+  game = null;
+  const n = set.words.length, bad = missed(set).length, parts = n > 15 ? Math.ceil(n / SIZE) : 0;
+  let p = picks[set.id];
+  if (p === undefined || (p === 'bad' && !bad) || (typeof p === 'number' && p >= parts)) p = picks[set.id] = 'all';
+  const chip = (v, t) => `<button data-a="pick" data-v="${v}" aria-pressed="${p === v}">${t}</button>`;
+  const list = pool();
+  show(`<header class="red top"><div class="w"><button class="back" data-a="home">חזרה</button><h2>${esc(set.name)}</h2></div></header>
+    <main class="w main"><h2>אילו מילים ללמוד?</h2>
+    <div class="chips">${chip('all', `כל המילים (${n})`)}</div>
+    ${parts || bad ? `<div class="chips">${Array.from({ length: parts }, (_, i) => chip(i, `<bdi>${i * SIZE + 1}</bdi> עד <bdi>${Math.min(n, i * SIZE + SIZE)}</bdi>`)).join('')}${bad ? chip('bad', `המילים שטעיתי בהן (${bad})`) + '<button data-a="clear">איפוס הטעויות</button>' : ''}</div>` : ''}
+    <h2>איך ללמוד?</h2>
+    <div class="modes">${Object.entries(MODES).map(([m, o]) => { const k = list.filter(w => mark(set, m, w) === 1).length; return `<button class="row" data-a="play" data-v="${m}"><div class="ab" aria-hidden="true">${o.icon}</div><div><strong>${o.name}</strong><br><span>${o.sub}</span></div>${bar(k, list.length)}</button>` }).join('')}</div>
+    <h2>רשימת המילים</h2><div class="list">${list.map(w => `<div><bdi dir="ltr">${esc(w[0])}</bdi><span>${esc(w[1])}</span></div>`).join('')}</div></main>`);
+}
+
+/* ---------- practice ---------- */
+function start(mode, list) {
+  game = { mode, list, queue: shuffle(list), total: list.length, done: 0, wrong: new Set(), state: 'ask' };
+  show(`<div class="play red"><header class="top"><div class="w"><button class="back" data-a="menu">חזרה</button><h2>${MODES[mode].name}</h2><span class="count"></span></div></header>
+    <main class="w stage"><div class="bar"><i style="width:0"></i></div><div id="body" class="opts" style="gap:18px"></div></main></div>`);
+  if (mode === 'write') {
+    $('#body').innerHTML = `<div class="q"><small>איך כותבים באנגלית?</small><div class="big" id="ask"></div></div>
+      <form id="form" autocomplete="off"><input class="type" id="answer" aria-label="התשובה באנגלית" placeholder="…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="en" enterkeyhint="go">
+      <div class="two"><button class="go" id="check">בדיקה</button><button type="button" class="ghost" id="hint" data-a="hint">רמז</button></div></form><div class="fb" id="fb" aria-live="polite"></div>`;
+    // keep the phone keyboard open while tapping the buttons
+    for (const b of document.querySelectorAll('#check,#hint')) b.addEventListener('pointerdown', e => e.preventDefault());
+    $('#form').addEventListener('submit', e => { e.preventDefault(); checkWrite() });
+  }
+  ask();
+}
+function meter() {
+  $('.play .bar i').style.width = game.done / game.total * 100 + '%';
+  $('.count').textContent = `${game.done} מתוך ${game.total}`;
+}
+function ask() {
+  clearTimeout(timer); meter();
+  const w = game.queue[0];
+  if (!w) return finish();
+  game.state = 'ask'; game.hints = 0;
+  if (game.mode === 'cards') {
+    $('#body').innerHTML = `<button class="flip" data-a="flip" aria-label="להפוך את הכרטיס"><span class="in"><span class="q"><bdi class="big" dir="ltr">${esc(w[0])}</bdi><small>לחיצה הופכת את הכרטיס</small></span><span class="q"><span class="big">${esc(w[1])}</span><small><bdi dir="ltr">${esc(w[0])}</bdi></small></span></span></button>
+      ${sayBtn(w[0])}<div class="two"><button class="ghost" data-a="again">עוד לא יודע</button><button class="go" data-a="know">יודע</button></div>`;
+  } else if (game.mode === 'write') {
+    $('#ask').textContent = w[1]; $('#fb').textContent = ''; $('#check').textContent = 'בדיקה'; $('#hint').disabled = false;
+    const i = $('#answer'); i.value = ''; i.focus();
+  } else {
+    const q = game.mode === 'en' ? 0 : 1, a = 1 - q, seen = new Set([w[a].toLowerCase()]), opts = [w[a]];
+    const others = [...shuffle(set.words), ...shuffle(DATA.sets.filter(s => s !== set).flatMap(s => s.words))];
+    for (const o of others) {
+      if (opts.length === 4) break;
+      if (o[q].toLowerCase() === w[q].toLowerCase() || seen.has(o[a].toLowerCase())) continue; // a word with the same meaning is not a wrong answer
+      seen.add(o[a].toLowerCase()); opts.push(o[a]);
+    }
+    game.answer = w[a];
+    $('#body').innerHTML = `<div class="q"><small>${q ? 'איך אומרים באנגלית?' : 'מה הפירוש בעברית?'}</small><bdi class="big"${q ? '' : ' dir="ltr"'}>${esc(w[q])}</bdi>${q ? '' : sayBtn(w[0])}</div>
+      <div class="opts" id="opts">${shuffle(opts).map(o => `<button data-a="opt" data-v="${esc(o)}"><bdi>${esc(o)}</bdi></button>`).join('')}</div><div class="fb" id="fb" aria-live="polite"></div>`;
+  }
+}
+// A missed word goes to the back of the queue and returns until it is right.
+function result(ok) {
+  const w = game.queue.shift();
+  if (ok) game.done++; else { game.wrong.add(w); game.queue.push(w) }
+  const m = (prog[set.id] ??= {})[game.mode] ??= {};
+  m[w[0]] = ok && !game.wrong.has(w) ? 1 : 0;
+  store('words-progress', prog); meter();
+}
+function pickOption(btn) {
+  if (game.state !== 'ask') return;
+  game.state = 'shown';
+  const ok = btn.dataset.v === game.answer;
+  for (const b of document.querySelectorAll('#opts button')) if (b.dataset.v === game.answer) b.classList.add('yes');
+  if (!ok) btn.classList.add('no');
+  result(ok);
+  if (ok) { $('#fb').textContent = 'נכון!'; timer = setTimeout(ask, 850) }
+  else { $('#fb').innerHTML = '<p>לא נורא, המילה הזאת תחזור בהמשך</p><button class="go" data-a="next">הלאה</button>'; $('#fb button').focus() }
+}
+const norm = s => s.toLowerCase().replace(/[’‘`´]/g, "'").replace(/[‐-―]/g, '-').replace(/[.!?,]+$/, '').replace(/\s+/g, ' ').trim();
+function accepted(w) {
+  const out = new Set();
+  for (const o of set.words) if (o[1] === w[1]) for (const v of [o[0], ...o[0].split('/')]) for (const x of [v, v.replace(/\([^)]*\)/g, ' ')]) { const n = norm(x); if (n) { out.add(n); out.add(n.replace(/^to /, '')) } }
+  return out;
+}
+function checkWrite() {
+  if (game.state === 'shown') return ask();
+  const v = norm($('#answer').value), w = game.queue[0];
+  if (!v) return $('#answer').focus();
+  const ok = accepted(w).has(v);
+  game.state = 'shown'; $('#hint').disabled = true;
+  if (ok && game.hints) game.wrong.add(w); // solved with a hint: counts as "needs more practice"
+  result(ok);
+  if (ok) { $('#fb').textContent = 'נכון!'; timer = setTimeout(ask, 900) }
+  else { $('#fb').innerHTML = `כותבים את זה ככה:<bdi dir="ltr">${esc(w[0])}</bdi>`; $('#check').textContent = 'הלאה'; $('#answer').focus() }
+}
+function hint() {
+  if (game.state !== 'ask') return;
+  const en = game.queue[0][0]; game.hints = Math.min(game.hints + 1, en.length);
+  $('#fb').innerHTML = `<bdi dir="ltr">${esc([...en].map((c, i) => i < game.hints || !/[a-z]/i.test(c) ? c : '_').join(' '))}</bdi>`;
+  $('#answer').focus();
+}
+function finish() {
+  const bad = [...game.wrong], good = game.total - bad.length;
+  $('.count').textContent = '';
+  $('#body').innerHTML = `<div class="end opts" style="gap:18px"><div class="score"><bdi dir="ltr">${good}/${game.total}</bdi></div>
+    <h2>${!bad.length ? 'מושלם! הכול נכון בפעם הראשונה' : good >= game.total / 2 ? 'יפה מאוד! נשארו עוד כמה לחזק' : 'התחלה טובה, עוד סיבוב וזה ייכנס לראש'}</h2>
+    <div class="btns">${bad.length ? '<button class="go" data-a="fix">לתרגל רק את אלה שטעיתי</button>' : ''}<button class="${bad.length ? 'ghost' : 'go'}" data-a="replay">עוד סיבוב</button><button class="ghost" data-a="menu">לבחור תרגול אחר</button></div>
+    ${bad.length ? `<div class="list">${bad.map(w => `<div><bdi dir="ltr">${esc(w[0])}</bdi><span>${esc(w[1])}</span></div>`).join('')}</div>` : ''}</div>`;
+}
+
+/* ---------- word editor (editors only) ---------- */
+const HE = /[\u0590-\u05FF]/;
+function parse(text) {
+  const map = new Map(), bad = [];
+  for (const raw of text.split('\n')) {
+    const line = raw.replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '').replace(/^\s*(\d+\s*[.)]|[•*])\s*/, '').trim();
+    if (!line) continue;
+    const h = line.search(HE), l = line.search(/[a-z]/i);
+    if (h < 0 || l < 0) { bad.push(line); continue }
+    const cut = Math.max(h, l), trim = s => s.replace(/^[\s\-–—=:,;|]+|[\s\-–—=:,;|]+$/g, '');
+    let a = trim(line.slice(0, cut)), b = trim(line.slice(cut));
+    if (a.endsWith('(')) { a = trim(a.slice(0, -1)); b = b.replace(/\)$/, '') }
+    const [en, he] = l < h ? [a, b] : [b, a], key = en.toLowerCase(), old = map.get(key);
+    if (HE.test(en)) { bad.push(line); continue }
+    if (!old) map.set(key, [en, he]); else if (!old[1].split(' / ').includes(he)) old[1] += ' / ' + he;
+  }
+  return { words: [...map.values()], bad };
+}
+const toSets = d => d.map((u, i) => ({ id: u.id, name: u.name.trim() || 'רשימה ' + (i + 1), words: parse(u.text).words })).filter(s => s.words.length);
+const newUnit = () => ({ id: 's' + Date.now().toString(36) + Math.floor(Math.random() * 1e4), name: '', text: '' });
+const saved = () => DATA.sets.map(s => ({ id: s.id, name: s.name, text: s.words.map(w => w[0] + ' - ' + w[1]).join('\n') }));
+{ const d = load('words-draft', null); if (d && JSON.stringify(toSets(d)) === JSON.stringify(DATA.sets)) store('words-draft', null) }
+
+function openEditor() {
+  const draft = load('words-draft', null);
+  editor = draft || saved(); if (!editor.length) editor = [newUnit()];
+  drawEditor(draft ? 'יש כאן שינויים שעוד לא נשמרו.' : '');
+}
+function drawEditor(msg = '') {
+  const y = scrollY;
+  show(`<header class="red top"><div class="w"><button class="back" data-a="home">חזרה</button><h2>ניהול המילים</h2></div></header>
+    <main class="w main"><p>כל מילה בשורה נפרדת: אנגלית, מקף, עברית. אפשר גם להדביק רשימה שלמה מ־Word, מאקסל או מוואטסאפ.</p>
+    ${editor.map((u, i) => `<section class="unit" data-i="${i}"><label>שם הרשימה<input id="name-${esc(u.id)}" data-f="name" value="${esc(u.name)}" placeholder="למשל: יחידה 1"></label>
+      <label>המילים<textarea id="text-${esc(u.id)}" data-f="text" dir="ltr" spellcheck="false" placeholder="english - עברית">${esc(u.text)}</textarea></label><div class="view"></div>
+      <div><button class="plain" data-a="del" data-v="${i}">מחיקת הרשימה</button></div></section>`).join('')}
+    <button class="plain" data-a="add">הוספת רשימה</button>
+    <div class="save"><button class="go" data-a="save">שמירה</button><button class="plain" data-a="reset">ביטול השינויים</button><span id="msg" role="status">${esc(msg)}</span></div></main>`);
+  document.querySelectorAll('.unit').forEach(preview); scrollTo(0, y);
+}
+function preview(el) {
+  const { words: ws, bad } = parse(editor[el.dataset.i].text);
+  el.querySelector('.view').innerHTML = `<p class="note">${ws.length ? 'זוהו ' + words(ws.length) : 'עוד אין מילים ברשימה'}</p>${bad.length ? `<p class="bad">בשורות האלה חסרה אנגלית או עברית: ${bad.map(b => `<bdi>${esc(b)}</bdi>`).join(' · ')}</p>` : ''}
+    ${ws.length ? `<div class="list">${ws.map(w => `<div><bdi dir="ltr">${esc(w[0])}</bdi><span>${esc(w[1])}</span></div>`).join('')}</div>` : ''}`;
+}
+app.addEventListener('input', e => {
+  const u = e.target.closest('.unit'); if (!u || !editor) return;
+  editor[u.dataset.i][e.target.dataset.f] = e.target.value; store('words-draft', editor); $('#msg').textContent = 'יש שינויים שעוד לא נשמרו';
+  if (e.target.dataset.f === 'text') preview(u);
+});
+// The page saves itself: same style and code, with the new word lists as its data.
+const build = data => `<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>המילים שלי באנגלית</title>
+<meta name="claude:search" content="${esc($('meta[name="claude:search"]')?.content || '')}">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style id="css">${$('#css').textContent}</style>
+</head>
+<body>
+<div id="app"></div>
+<script id="data" type="application/json">${JSON.stringify(data).replace(/</g, '\\u003c')}<\/script>
+<script id="code">${$('#code').textContent}<\/script>
+</body>
+</html>`;
+async function save(btn) {
+  const msg = $('#msg');
+  if (editor.some(u => parse(u.text).bad.length)) return msg.textContent = 'יש שורות שלא זוהו. צריך לתקן או למחוק אותן לפני השמירה.';
+  btn.disabled = true; msg.textContent = 'שומר…'; store('words-draft', editor);
+  try { await artifact.publish(build({ sets: toSets(editor) })); msg.textContent = 'נשמר' }
+  catch (e) {
+    btn.disabled = false;
+    msg.textContent = e?.code === 'conflict' ? 'הדף עודכן במקום אחר. הוא ייטען מחדש, והטיוטה שלך שמורה.' : 'השמירה לא הצליחה. הטיוטה שמורה במחשב הזה, אפשר לנסות שוב.';
+  }
+}
+
+/* ---------- events ---------- */
+const act = {
+  home, menu: openSet, next: ask, hint, edit: openEditor,
+  set: v => { set = DATA.sets.find(s => s.id === v); openSet() },
+  pick: v => { picks[set.id] = /^\d+$/.test(v) ? +v : v; store('words-pick', picks); const y = scrollY; openSet(); scrollTo(0, y) },
+  clear: (v, b) => {
+    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'לאפס? לחיצה נוספת מאפסת'; return }
+    for (const m of Object.values(prog[set.id] || {})) for (const k in m) if (m[k] === 0) delete m[k];
+    store('words-progress', prog); const y = scrollY; openSet(); scrollTo(0, y);
+  },
+  play: v => start(v, pool()),
+  flip: (v, b) => b.classList.toggle('on'),
+  know: () => { result(true); ask() }, again: () => { result(false); ask() },
+  opt: (v, b) => pickOption(b), say: v => say(v),
+  fix: () => start(game.mode, [...game.wrong]), replay: () => start(game.mode, game.list),
+  add: () => { editor.push(newUnit()); store('words-draft', editor); drawEditor(); [...document.querySelectorAll('[data-f=name]')].pop().focus() },
+  del: (v, b) => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'למחוק? לחיצה נוספת מוחקת'; return } editor.splice(v, 1); store('words-draft', editor); drawEditor('הרשימה הוסרה. זה ייכנס לתוקף אחרי שמירה.') },
+  reset: () => { store('words-draft', null); editor = saved(); if (!editor.length) editor = [newUnit()]; drawEditor('השינויים בוטלו') },
+  save: (v, b) => save(b)
+};
+app.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) act[b.dataset.a](b.dataset.v, b) });
+addEventListener('keydown', e => {
+  if (!game || !/^[1-4]$/.test(e.key) || e.target.matches('input')) return;
+  document.querySelectorAll('#opts button')[e.key - 1]?.click();
+});
+home();
+(async () => {
+  try {
+    const [a, user] = await Promise.all([window.claude?.use('artifact'), window.claude?.use('user')]);
+    artifact = a; canEdit = !!(a && user && (await user.isOwner() || await user.canEdit()));
+    if (canEdit && !set && !editor) home();
+  } catch {}
+})();
+}
+</script>
+<div id="install" hidden><p></p><button id="add" hidden>התקנה</button><button class="x" id="later">סגירה</button></div>
+<script>
+{
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  const box = document.getElementById('install'), add = document.getElementById('add'), text = box.querySelector('p');
+  const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  let ask = null;
+  const open = t => { if (installed) return; text.textContent = t; box.hidden = false };
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; add.hidden = false; open('אפשר לשים את האתר כאפליקציה בטלפון') });
+  addEventListener('appinstalled', () => box.hidden = true);
+  add.onclick = () => { box.hidden = true; ask?.prompt() };
+  document.getElementById('later').onclick = () => box.hidden = true;
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent)) open('כדי שזה יהיה אפליקציה: פותחים ב־Safari, לוחצים על כפתור השיתוף ואז על "הוספה למסך הבית"');
+  document.getElementById('app').addEventListener('click', () => box.hidden = true);
+}
+</script>
+</body>
+</html>
