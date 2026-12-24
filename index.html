@@ -2,14 +2,14 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>המילים שלי באנגלית</title>
+<title>Word-E</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ab2b3d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="המילים שלי">
+<meta name="apple-mobile-web-app-title" content="Word-E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -28,7 +28,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .w{width:100%;max-width:760px;margin-inline:auto;padding-inline:18px}
 .red{background:var(--red);color:#fff}
 .hero .w{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:36px 44px}
-.hero p{margin-top:10px;font-size:18px}
+.hero p{margin-top:8px;font-size:18px}.hero p+p{margin-top:2px;font-size:16px}
 .fan{position:relative;flex:none;width:130px;height:140px}
 .fan b{position:absolute;inset:14px 24px;border-radius:12px;display:grid;place-items:center;font-size:32px;font-weight:700;box-shadow:0 3px 0 #0003}
 .fan b:nth-child(1){background:var(--deep);transform:rotate(-20deg) translateX(-20px)}
@@ -140,7 +140,7 @@ const show = html => { clearTimeout(timer); app.innerHTML = html; scrollTo(0, 0)
 
 function home() {
   set = game = editor = null;
-  show(`<header class="red hero"><div class="w"><div><h1>המילים שלי באנגלית</h1><p>בוחרים רשימה ומתחילים ללמוד</p></div>
+  show(`<header class="red hero"><div class="w"><div><h1><bdi dir="ltr">Word-E</bdi></h1><p><b>המילים שלי באנגלית</b></p><p>בוחרים רשימה ומתחילים ללמוד</p></div>
     <div class="fan" aria-hidden="true"><b>ab</b><b>אב</b><b>Aa</b></div></div></header>
     <main class="w main">${DATA.sets.map(s => { const k = known(s); return `<button class="row" data-a="set" data-v="${esc(s.id)}"><strong>${esc(s.name)}</strong><span>${k ? `כבר הצלחת ${k} מתוך ${words(s.words.length)}` : words(s.words.length)}</span>${bar(k, s.words.length)}</button>` }).join('')
     || `<div class="empty"><h2>עוד אין כאן מילים</h2><p>${canEdit ? 'לוחצים על הכפתור למטה ומדביקים את הרשימה הראשונה.' : 'ברגע שיתווספו מילים הן יופיעו כאן.'}</p></div>`}
@@ -316,7 +316,7 @@ const build = data => `<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>המילים שלי באנגלית</title>
+<title>Word-E</title>
 <meta name="claude:search" content="${esc($('meta[name="claude:search"]')?.content || '')}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
