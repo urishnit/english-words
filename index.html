@@ -45,13 +45,19 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .back{background:#fff2;color:#fff;flex:none}.back:hover{background:#fff4}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{background:var(--pink);font-weight:500}
+.sub{border-inline-start:3px solid var(--line);padding-inline-start:12px}
 .chips button[aria-pressed=true]{background:var(--red);color:#fff}
 .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .modes .row{align-content:space-between;min-height:142px;padding:16px}
 .ab{display:flex;gap:5px;direction:ltr}.ab b{background:var(--card);color:var(--link);border-radius:8px;padding:2px 9px;font-size:18px}
 .ab b.y{background:var(--sun);color:#5a1a1f}
 .list{display:grid;border-top:1px solid var(--line)}
-.list div{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:8px 2px;overflow-wrap:anywhere}
+.list div,.list button{display:flex;direction:ltr;justify-content:space-between;align-items:center;gap:18px;border-bottom:1px solid var(--line);padding:14px 4px;overflow-wrap:anywhere}
+.list span{direction:rtl;unicode-bidi:isolate}
+.list button{width:100%;min-height:62px;border-radius:0;text-align:left}
+.list button:hover{background:var(--pink)}
+.list button span{min-width:84px;min-height:28px;border-radius:9px;background:var(--pink);text-align:right}
+.list button[aria-expanded=true] span{background:none}
 .list bdi{font-weight:700}
 .go{background:var(--sun);color:#4b151b;font-weight:700;padding:12px 24px}
 .ghost{background:#fff2;color:#fff;font-weight:500;padding:12px 20px}
@@ -114,6 +120,7 @@ const MODES = {
   he: { name: 'איך אומרים?', sub: 'מעברית לאנגלית', icon: '<b class="y">א</b><b>?</b>' },
   write: { name: 'כתיבה', sub: 'כותבים את המילה באנגלית', icon: '<b>a</b><b>b</b><b class="y">_</b>' }
 };
+let partOpen = false; // the "only part" choices start closed each time a list is opened
 let set = null, game = null, editor = null, artifact = null, canEdit = false, timer = 0;
 
 /* ---------- speech: offered only where the device has an English voice ---------- */
@@ -155,11 +162,11 @@ function openSet() {
   const list = pool();
   show(`<header class="red top"><div class="w"><button class="back" data-a="home">חזרה</button><h2>${esc(set.name)}</h2></div></header>
     <main class="w main"><h2>אילו מילים ללמוד?</h2>
-    <div class="chips">${chip('all', `כל המילים (${n})`)}</div>
-    ${parts || bad ? `<div class="chips">${Array.from({ length: parts }, (_, i) => chip(i, `<bdi>${i * SIZE + 1}</bdi> עד <bdi>${Math.min(n, i * SIZE + SIZE)}</bdi>`)).join('')}${bad ? chip('bad', `המילים שטעיתי בהן (${bad})`) + '<button data-a="clear">איפוס הטעויות</button>' : ''}</div>` : ''}
+    <div class="chips">${chip('all', `כל המילים (${n})`)}${parts || bad ? `<button data-a="part" aria-expanded="${partOpen}" aria-pressed="${p !== 'all'}">${p === 'all' ? 'רק חלק' : p === 'bad' ? 'רק חלק: הטעויות' : `רק חלק: <bdi>${p * SIZE + 1}</bdi> עד <bdi>${Math.min(n, p * SIZE + SIZE)}</bdi>`}</button>` : ''}</div>
+    ${partOpen && (parts || bad) ? `<div class="chips sub">${Array.from({ length: parts }, (_, i) => chip(i, `<bdi>${i * SIZE + 1}</bdi> עד <bdi>${Math.min(n, i * SIZE + SIZE)}</bdi>`)).join('')}${bad ? chip('bad', `המילים שטעיתי בהן (${bad})`) + '<button data-a="clear">איפוס הטעויות</button>' : ''}</div>` : ''}
     <h2>איך ללמוד?</h2>
     <div class="modes">${Object.entries(MODES).map(([m, o]) => { const k = list.filter(w => mark(set, m, w) === 1).length; return `<button class="row" data-a="play" data-v="${m}"><div class="ab" aria-hidden="true">${o.icon}</div><div><strong>${o.name}</strong><br><span>${o.sub}</span></div>${bar(k, list.length)}</button>` }).join('')}</div>
-    <h2>רשימת המילים</h2><div class="list">${list.map(w => `<div><bdi dir="ltr">${esc(w[0])}</bdi><span>${esc(w[1])}</span></div>`).join('')}</div></main>`);
+    <div><h2>רשימת המילים</h2><p class="note">לחיצה על מילה מראה מה זה בעברית</p></div><div class="list">${list.map(w => `<button data-a="reveal" data-v="${esc(w[1])}" aria-expanded="false"><bdi dir="ltr">${esc(w[0])}</bdi><span></span></button>`).join('')}</div></main>`);
 }
 
 /* ---------- practice ---------- */
@@ -335,7 +342,9 @@ async function save(btn) {
 /* ---------- events ---------- */
 const act = {
   home, menu: openSet, next: ask, hint, edit: openEditor,
-  set: v => { set = DATA.sets.find(s => s.id === v); openSet() },
+  set: v => { set = DATA.sets.find(s => s.id === v); partOpen = false; openSet() },
+  part: () => { partOpen = !partOpen; const y = scrollY; openSet(); scrollTo(0, y) },
+  reveal: (v, b) => { const on = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', on); b.querySelector('span').textContent = on ? v : '' },
   pick: v => { picks[set.id] = /^\d+$/.test(v) ? +v : v; store('words-pick', picks); const y = scrollY; openSet(); scrollTo(0, y) },
   clear: (v, b) => {
     if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'לאפס? לחיצה נוספת מאפסת'; return }
